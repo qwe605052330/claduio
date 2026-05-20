@@ -1,38 +1,33 @@
 # 个人偏好
 
-> 示例模板 · 复制为 `user/preferences.md` 后改成你自己的值。
-> 原文件已被 `.gitignore` 拦下。
->
-> Claudio 启动时会读这份。改完不需要重启，下一次 `claudio start` 或 dawn-plan 重生时会拉到。
-> 段落顺序无所谓，下面的 key 别动（`<key>: value` 这种简单语法，方便 brain 解析）。
+> 复制为 `user/preferences.md` 后改成你自己的值（原文件已被 .gitignore 拦下）。
+> 格式：`- key: value`，每行一个，`#` 后面是说明可以删掉。
+> 改完无需重启，下次 `claudio start` 或 dawn-plan 会自动读取。
 
-## 节律
+## 作息节律
 
-- wake_time: 08:30          # 起床时间（24h），dawn-plan 会从这之前 30 分钟铺第一段
-- bedtime: 00:30            # 大致睡前时间
-- focus_window: 10:00-12:00 # 集中段，DJ 会在这段切深一点 / 少话
-- workout_window: 19:30-20:30  # 锻炼段（如有），DJ 会切高 BPM
+- wake_time: 08:30              # 起床时间（24h），第一段从这里开始
+- bedtime: 00:30                # 就寝时间，DJ 在此之前收尾
+- focus_window: 10:00-12:00     # 专注段，DJ 少话、选沉浸曲目
+- workout_window: 19:30-20:30   # 锻炼段，DJ 切高 BPM（不锻炼就删这行）
 
 ## 地点
 
-- city: 你的城市              # 显示用名字，CLI 输出会用
-- city_en: YourCity         # OWM 万一没接 lat/lon 时的显示备份
+- city: 你的城市
 - timezone: Asia/Shanghai
 
-## 工作日 vs 周末
+## 周末模式
 
 - workdays: Mon,Tue,Wed,Thu,Fri
-- weekend_mode: 周末把 morning-open 推后到 10:30，整体节奏慢半档
+- weekend_mode: lazy            # lazy = 推后1h节奏慢半档 / normal = 跟工作日一样
 
-## DJ 喊话偏好
+## DJ 播报风格
 
-- name_in_say: false        # 不要在 say 里反复叫"哥哥""老板"之类
-- length_pref: 短           # 一句 say 控制在 1~2 句、20-40 字
-- forbidden_topics:         # 永远不主动提的话题（DJ 会绕开）
-  - 工作压力的鸡汤式安慰
-  - 节假日"假期愉快"
+- name_in_say: false            # true = 会叫你昵称 / false = 不叫
+- length_pref: short            # short = 1-2句 / medium = 2-5句 / long = 5句+
+- forbidden_topics: 鸡汤安慰, 节假日祝福   # 逗号分隔，DJ 永远不主动提这些
 
-## 紧急规则（被节目单覆盖也要守）
+## 硬规则（优先级最高）
 
-- never_play_before: 06:30  # 06:30 之前绝不开播
-- night_volume_cap: 0.6     # 22:00 之后默认音量上限（0~1）
+- never_play_before: 06:30      # 早于此时间绝不开播
+- night_volume_cap: 0.6         # 22:00 后音量上限（0.0 ~ 1.0）

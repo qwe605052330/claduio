@@ -569,7 +569,7 @@ function extractJson(s) {
 // =========================================================================
 
 function makeFallback({ prefs, weather, calendar }) {
-  const wake = (prefs.wake_time || '07:30').padStart(5, '0');
+  const wake = (prefs.wake_time || '08:30').padStart(5, '0');
   const items = [
     { time: wake, slot: 'wake-up', title: '起床', mood: '暖底慢热', vibe: '把人从梦里拉到桌子前的过渡', track_count: 6 },
     { time: '08:00', slot: 'commute-breakfast', title: '通勤早餐', mood: '逐渐唤醒', vibe: '调子温柔缓和与轻快穿插', track_count: 6 },
