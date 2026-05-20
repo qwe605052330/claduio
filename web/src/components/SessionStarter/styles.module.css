@@ -1,0 +1,211 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #000000;
+}
+
+/* 鼠标跟随晕影层：固定定位铺满视口，不干扰交互 */
+.glowFollow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glowFollow::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(60, 201, 176, 0.26) 0%, rgba(60, 201, 176, 0.12) 30%, transparent 60%);
+  border-radius: 50%;
+  filter: blur(50px);
+  transform: translate(-50%, -50%);
+  left: var(--glow-x, -1000px);
+  top: var(--glow-y, -1000px);
+  transition: left 0.08s linear, top 0.08s linear;
+}
+
+.glowFollow::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(84, 214, 192, 0.4) 0%, rgba(84, 214, 192, 0) 60%);
+  border-radius: 50%;
+  filter: blur(35px);
+  transform: translate(-50%, -50%);
+  left: var(--glow-x, -1000px);
+  top: var(--glow-y, -1000px);
+  transition: left 0.12s ease-out, top 0.12s ease-out;
+}
+
+.bgVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(0, 0, 0);
+  opacity: 0.6;
+}
+
+.auroraMount {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.auroraCanvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.bgVeil {
+  position: absolute;
+  inset: 0;
+  background: #0a0e0d;
+  pointer-events: none;
+  animation: veil-fade-out 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s forwards;
+}
+
+@keyframes veil-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-6);
+  padding: var(--sp-12) var(--sp-16);
+  background: linear-gradient(358deg, rgb(79 106 101 / 8%) 0%, rgba(60, 201, 176, 0.04) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  color: var(--tq);
+  overflow: visible;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3), inset 0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(0, 0, 0, 0), 0 1px 0 rgb(255 255 255 / 0%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: scale(0.96);
+  animation: card-emerge 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) 0.4s forwards;
+}
+
+@keyframes card-emerge {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.meteorBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-6);
+}
+
+.tip {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: tip-fade-in 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 1.4s forwards;
+}
+
+@keyframes tip-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.startBtn {
+  position: relative;
+  z-index: 1;
+  padding: var(--sp-3) var(--sp-8);
+  border: 1px solid var(--tq-dim);
+  color: var(--tq);
+  border-radius: var(--r-pill);
+  opacity: 0;
+  transform: scale(0.85);
+  animation: btn-pop-in 1s cubic-bezier(0.34, 1.56, 0.64, 1) 1.9s forwards;
+  box-shadow: 0 0 0 rgba(60, 201, 176, 0);
+  transition: background 0.35s cubic-bezier(0.25, 0.1, 0.25, 1),
+              box-shadow 0.35s cubic-bezier(0.25, 0.1, 0.25, 1),
+              border-color 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@keyframes btn-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  60% {
+    border-color: var(--tq);
+    box-shadow: 0 0 16px rgba(60, 201, 176, 0.25);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    border-color: var(--tq-dim);
+    box-shadow: 0 0 0 rgba(60, 201, 176, 0);
+  }
+}
+
+.startBtn:hover {
+  background: var(--tq-soft);
+  border-color: var(--tq);
+  box-shadow: 0 0 20px rgba(60, 201, 176, 0.2), 0 0 40px rgba(60, 201, 176, 0.08);
+}
+
+/* --- Exit animation: crossfade out --- */
+.overlayClosing {
+  animation: overlay-fade-out 600ms cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes overlay-fade-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}

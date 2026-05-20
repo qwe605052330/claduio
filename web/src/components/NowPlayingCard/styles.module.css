@@ -1,0 +1,179 @@
+.card {
+  background: #0a0c0b26;
+  border-radius: var(--r-3);
+  padding: var(--sp-4) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  animation: fade-in-up var(--dur-stage) var(--ease-1) both;
+  /* box-shadow: inset 0 8px 32px rgba(0, 0, 0, 0.6),
+              inset 0 4px 16px rgba(0, 0, 0, 0.5),
+              inset 0 2px 8px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08); */
+  box-shadow: inset 0px 0px 10px 0px #00ffc62e, 
+              inset 0 4px 16px #00000080, 
+              inset 0 2px 8px #0006, inset 0 1px #ffffff14;                  
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  flex: 1;
+}
+
+/* ----- 4 柱液态发光频谱动效 ----- */
+.spectrumCanvas {
+  width: 28px;
+  height: 18px;
+  flex-shrink: 0;
+  vertical-align: middle;
+  filter: saturate(1.1);
+}
+
+.titleWrap {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.titleWrapMarquee {
+  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+
+.title {
+  font-size: 18px;
+  color: rgba(230, 236, 232, 0.8);
+  font-weight: 500;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.titleMarquee {
+  animation: marquee 8s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(0); }
+  80% { transform: translateX(var(--marquee-offset)); }
+  100% { transform: translateX(0); }
+}
+
+/* ----- 底部行：艺人 + 进度条 + 时间 ----- */
+
+.bottomRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.artist {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 40px;
+}
+
+.progressWrap {
+  flex: 1;
+  min-width: 60px;
+}
+
+.progressTrack {
+  position: relative;
+  height: 4px;
+  background: var(--line);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: height var(--dur-fast) var(--ease-1);
+}
+
+.progressFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--tq-dim);
+  border-radius: var(--r-pill);
+}
+
+.progressHead {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 8px;
+  background: var(--tq-bright);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-1);
+}
+
+.progressTrack:hover .progressHead {
+  opacity: 1;
+}
+
+.time {
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* ----- 控制按钮组 ----- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  transition: color var(--dur-fast) var(--ease-1),
+              background var(--dur-fast) var(--ease-1),
+              box-shadow var(--dur-fast) var(--ease-1);
+}
+
+.iconBtn:hover {
+  color: var(--tq);
+  background: #2c676347;
+  box-shadow: 0 2px 8px var(--tq-glow);
+}
+
+.iconBtn:active {
+  color: var(--tq-dim);
+}
+
+.iconBtn:disabled {
+  color: var(--ink-3);
+  background: transparent;
+  box-shadow: none;
+}
+
+.iconBtnPrimary {
+  width: 30px;
+  height: 30px;
+  color: var(--ink-1);
+  background: #30666430;
+}
+
+.iconBtnPrimary:hover {
+  color: var(--tq);
+}

@@ -1,0 +1,56 @@
+{
+  "name": "claudio",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Personal AI radio DJ — see docs/SPEC.md",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "bin": {
+    "claudio": "bin/claudio.mjs"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "node --env-file=.env --watch server/index.js",
+    "dev:web": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "start": "node --env-file=.env server/index.js",
+    "claudio": "node bin/claudio.mjs",
+    "claudio:start": "node bin/claudio.mjs start",
+    "claudio:stop": "node bin/claudio.mjs stop",
+    "claudio:restart": "node bin/claudio.mjs restart",
+    "claudio:status": "node bin/claudio.mjs status",
+    "dump-ncm": "node tools/dump-ncm.mjs",
+    "feishu-auth": "node --env-file=.env tools/feishu-auth.mjs",
+    "test:resolve": "node --env-file=.env tools/test-resolve.mjs",
+    "test:resolve:chat": "node --env-file=.env tools/test-resolve.mjs user-chat",
+    "test:resolve:night": "node --env-file=.env tools/test-resolve.mjs late-night",
+    "test:enrich": "node --env-file=.env tools/test-enrich.mjs",
+    "test:responses": "node --env-file=.env tools/test-responses.mjs",
+    "test:responses:open": "node --env-file=.env tools/test-responses.mjs morning-open",
+    "test:responses:plan": "node --env-file=.env tools/test-responses.mjs dawn-plan",
+    "test:responses:idle": "node --env-file=.env tools/test-responses.mjs chat-only",
+    "test:responses:chain": "node --env-file=.env tools/test-responses-chain.mjs"
+  },
+  "dependencies": {
+    "qrcode-terminal": "^0.12.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.184.0",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.184.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "concurrently": "^9.1.0",
+    "sharp": "^0.34.5",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vite-plugin-pwa": "^0.21.0"
+  }
+}

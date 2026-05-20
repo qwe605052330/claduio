@@ -1,0 +1,71 @@
+/* Claudio · Design Tokens — 见 docs/UI-DESIGN.md §2 */
+
+:root {
+  /* === 颜色 === */
+  /* 背景层 */
+  --bg-0: #000000; /* 纯黑：页面背景 */
+  --bg-00: #0a0c0b; /* 最深黑：卡片/面板背景 */
+  --bg-1: #11161a;
+  --bg-2: #1b1e1f;
+
+  /* 边线 */
+  --line: #1f26297a;
+  --line-soft: #161b1d;
+
+  /* 文字 */
+  --ink-1: #dadada;
+  --ink-2: #8a9794;
+  --ink-3: #54605d;
+
+  /* 强调（绿松石） */
+  --tq: #3cc9b0;
+  --tq-bright: #54d6c0;
+  --tq-dim: #1fb5a0;
+  --tq-glow: rgba(60, 201, 176, 0.35);
+  --tq-soft: rgba(60, 201, 176, 0.05);
+
+  /* 警告 */
+  --warn: #f0b450;
+
+  /* === 字体 ===
+   * sans：Inter + Noto Sans SC，方正现代，中英文视觉统一
+   * mono：代码/数字用 JetBrains Mono，保持等宽对齐
+   */
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI Variable",
+    "PingFang SC", "Source Han Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+
+  /* === 字号 === */
+  --fs-pixel-clock: 64px;
+  --fs-pixel-name: 18px;
+  --fs-display: 26px;
+  --fs-h2: 15px;
+  --fs-body: 14px;
+  --fs-small: 12px;
+  --fs-micro: 11px;
+
+  /* === 间距 === */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* === 圆角 === */
+  --r-sharp: 0;
+  --r-1: 4px;
+  --r-2: 10px;
+  --r-3: 16px;
+  --r-pill: 999px;
+
+  /* === 动效 === */
+  --ease-1: cubic-bezier(0.37, 0.0, 0.18, 1);
+  --ease-stiff: cubic-bezier(0.37, 0.0, 0.18, 1);
+  --dur-fast: 600ms;
+  --dur-base: 600ms;
+  --dur-slow: 600ms;
+  --dur-stage: 600ms;
+}

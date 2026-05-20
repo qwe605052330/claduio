@@ -1,0 +1,313 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  max-height: 800px;
+  position: relative;
+  z-index: 1;
+  transition: max-height var(--dur-base) var(--ease-1),
+              opacity var(--dur-base) var(--ease-1),
+              margin var(--dur-base) var(--ease-1);
+}
+
+.collapsed {
+  max-height: 0;
+  opacity: 0;
+  margin-top: -16px;
+  pointer-events: none;
+}
+
+.header {
+  display: none;
+  position: relative;
+  z-index: 1;
+}
+
+.hairline {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.empty {
+  padding: var(--sp-3) var(--sp-2);
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+  position: relative;
+  z-index: 1;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: 2000px;
+  transition: max-height var(--dur-base) var(--ease-1),
+              opacity var(--dur-fast) var(--ease-1),
+              margin var(--dur-base) var(--ease-1);
+}
+
+.itemsCollapsed {
+  max-height: 0;
+  opacity: 0;
+  margin-top: -4px;
+  pointer-events: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.itemBtn {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-2);
+  text-align: left;
+  border-radius: var(--r-1);
+  color: var(--ink-1);
+  transition: background var(--dur-fast) var(--ease-1);
+  min-width: 0;
+}
+
+.itemBtn:hover {
+  background: #2433325e;
+}
+
+.idx {
+  color: var(--ink-3);
+  font-feature-settings: 'tnum';
+}
+
+.dot {
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.name {
+  color: rgba(230, 236, 232, 0.65);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artist {
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.currentItem .itemBtn {
+  background: var(--tq-soft);
+}
+
+.currentItem .name {
+  color: var(--tq);
+}
+
+/* ============= 「不听」按钮（icon 风格，跟 NowPlayingCard.iconBtn 一脉） ============= */
+/*
+ * 行为：只在 hover 这一行时才显示，颜色默认灰，hover 按钮自身才变主题绿。
+ * 「这首是否已标」靠歌名的暖色 line-through + 整行 opacity 0.4 来标识——
+ * 按钮本身不需要常驻提示。
+ */
+.skipBtn {
+  flex-shrink: 0;
+  width: 0;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-1),
+              width var(--dur-base) var(--ease-1),
+              color var(--dur-fast) var(--ease-1),
+              background var(--dur-fast) var(--ease-1);
+}
+
+.item:hover .skipBtn {
+  width: 24px;
+  opacity: 0.7;
+  pointer-events: auto;
+}
+
+.skipBtn:hover {
+  opacity: 1;
+  color: var(--tq);
+  background: var(--bg-2);
+}
+
+/* ============= 删除按钮（仅 scratch 区） ============= */
+/*
+ * 行为跟 skipBtn 一致：行 hover 才浮现，按钮 hover 变主题绿。
+ * 跟 skipBtn 并排出现，skip 在左、delete 在右——遵循"破坏性操作放最右"约定。
+ * trash 图标本身已经传达"删除"语义，颜色保持主题统一不另起警示色。
+ */
+.deleteBtn {
+  flex-shrink: 0;
+  width: 0;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-1),
+              width var(--dur-base) var(--ease-1),
+              color var(--dur-fast) var(--ease-1),
+              background var(--dur-fast) var(--ease-1);
+}
+
+.item:hover .deleteBtn {
+  width: 24px;
+  opacity: 0.7;
+  pointer-events: auto;
+}
+
+.deleteBtn:hover {
+  opacity: 1;
+  color: var(--tq);
+  background: var(--bg-2);
+}
+
+/* ============= P2 段分组 ============= */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  position: relative;
+  z-index: 1;
+}
+
+.sectionPast .sectionHead {
+  opacity: 0.55;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  font-size: var(--fs-small);
+  margin-top: var(--sp-1);
+  /* border-left: 2px solid transparent; */
+  border-radius: var(--r-1);
+}
+
+/* sectionHead 当作 <button> 时的样式重置——继承字体/颜色，撑满宽度，鼠标提示可点 */
+.sectionHeadBtn {
+  width: 100%;
+  background: transparent;
+  border-right: none;
+  border-bottom: none;
+  border-top: none;
+  border-radius: var(--r-1);
+  color: var(--ink-3);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  transition: background var(--dur-fast) var(--ease-1),
+              border-color var(--dur-fast) var(--ease-1);
+}
+
+.sectionHeadBtn:hover {
+  background: #2433325e;
+}
+
+.sectionHeadActive {
+  /* border-left-color: var(--tq); */
+  background: var(--tq-soft);
+}
+
+.sectionHeadActive:hover {
+  background: var(--tq-soft);
+}
+
+.sectionTitle {
+  color: var(--ink-2);
+}
+
+.sectionHeadActive .sectionTitle {
+  color: var(--tq);
+}
+
+.sectionMeta {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.sectionTag {
+  color: var(--ink-3);
+  font-feature-settings: 'tnum';
+  letter-spacing: 0.04em;
+  font-size: 12px;
+}
+
+.sectionMood {
+  color: var(--ink-3);
+  font-size: 10px;
+}
+
+.sectionTitlePast {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-3);
+}
+
+.nowTag {
+  display: none;
+}
+
+.sectionDone {
+  color: var(--ink-3);
+  font-size: 11px;
+  margin-left: auto;
+}
+
+/* 已播过：只置灰，**不**划线 —— 划线让给"不听"专用 */
+.pastItem .itemBtn {
+  opacity: 0.4;
+}
+
+/* 不听：置灰 + 划线（暖色） + 不可点击 */
+.skippedItem .itemBtn {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.skippedItem .itemBtn:hover {
+  background: transparent;
+}
+
+.skippedItem .name,
+.skippedItem .artist {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--tq);
+}
+
+/* past + skipped 同时命中（之前播过又被标）：再压一档透 */
+.skippedItem.pastItem .itemBtn {
+  opacity: 0.3;
+}

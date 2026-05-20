@@ -1,0 +1,193 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: fadeIn 300ms ease-out both;
+ 
+}
+.scrimClosing {
+  animation: fadeOut 250ms ease-in both;
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.card {
+  position: relative;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  border: 1px solid var(--line, rgba(31, 38, 41, 0.48));
+  border-radius: var(--r-3, 16px);
+  overflow: hidden;
+  animation: cardIn 400ms cubic-bezier(0.37, 0, 0.18, 1) both;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4, 16px);
+  padding: var(--sp-8, 32px) var(--sp-6, 24px) var(--sp-6, 24px);
+   background: linear-gradient(135deg, rgba(60, 201, 176, 0.08) 0%, rgba(60, 201, 176, 0.04) 100%);
+  box-shadow: inset 15px 20px 20px rgba(0, 0, 0, 0.3), inset 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.cardClosing {
+  animation: cardOut 250ms ease-in both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes cardOut {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.92) translateY(12px); }
+}
+
+.meteorBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.meteorBg > div {
+  position: absolute;
+  inset: 0;
+}
+
+/* --- Top section --- */
+.top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: var(--sp-4, 16px);
+  align-items: flex-start;
+}
+
+.avatarWrap {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--r-2, 10px);
+  overflow: hidden;
+  background: #5eb2a217;
+  /* border: 1px solid var(--line, rgba(31, 38, 41, 0.48)); */
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 4px;
+}
+
+.nameRow {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subtitle {
+  font-size: var(--fs-micro, 11px);
+  color: var(--tq, #3cc9b0);
+  letter-spacing: 0.02em;
+}
+
+/* --- Mid section --- */
+.desc {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: var(--fs-small, 12px);
+  color: var(--ink-2, #8a9794);
+  border-top: 1px solid var(--line-soft, rgba(22, 27, 29, 1));
+  border-bottom: 1px solid var(--line-soft, rgba(22, 27, 29, 1));
+  padding: var(--sp-3, 12px) 0;
+  letter-spacing: 0.03em;
+}
+
+/* --- Status bar --- */
+.statusBar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2, 8px);
+}
+
+.statusItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-micro, 11px);
+  color: var(--ink-2, #8a9794);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.statusDotLive {
+  background: var(--tq, #3cc9b0);
+  box-shadow: 0 0 6px var(--tq-glow, rgba(60, 201, 176, 0.35));
+}
+.statusDotBoot {
+  background: var(--ink-3, #54605d);
+}
+.statusDotThinking,
+.statusDotSpeaking,
+.statusDotAnnouncing {
+  background: var(--warn, #f0b450);
+  box-shadow: 0 0 6px rgba(240, 180, 80, 0.35);
+}
+.statusDotError {
+  background: #f05050;
+}
+
+/* --- Tags --- */
+.tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: var(--fs-micro, 11px);
+  color: var(--ink-2, #8a9794);
+  /* background: var(--bg-2, #1b1e1f); */
+  /* border: 1px solid var(--line-soft, rgba(22, 27, 29, 1)); */
+  border-radius: var(--r-pill, 999px);
+  padding: 2px 10px;
+  line-height: 1.6;
+  white-space: nowrap;
+  transition: all var(--dur-base) var(--ease-1);
+  backdrop-filter: blur(1px);
+}
+
+.tag:hover {
+  color: var(--tq);
+  box-shadow:
+    inset 15px 20px 20px rgba(0, 0, 0, 0.3),
+    inset 0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+  /* border: 1px solid rgba(60, 201, 176, 0.1); */
+  transition: all 0.8s ease;
+  background: var(--tq-dim);
+  border-color: var(--tq-dim);
+  color: var(--bg-0);
+}

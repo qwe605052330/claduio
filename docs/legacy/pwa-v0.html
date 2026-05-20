@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Claudio</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --ink: #1a1a1a;
+    --ink-2: #6b6b66;
+    --ink-3: #a5a39c;
+    --line: #e8e6df;
+    --accent: #b85c38;          /* 暖橙陶土，单一强调色 */
+    --accent-soft: #f3dccc;
+    --radius: 14px;
+    --space: clamp(16px, 2.4vw, 28px);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+                 'Hiragino Sans GB', 'Microsoft Yahei UI', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1b18;
+      --card: #25241f;
+      --ink: #f0ebe1;
+      --ink-2: #b9b3a4;
+      --ink-3: #6e6a60;
+      --line: #36342e;
+      --accent: #d97a52;
+      --accent-soft: #3a2a20;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    line-height: 1.5;
+  }
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100%;
+    padding: var(--space);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space);
+  }
+
+  /* ---- 顶栏 ---- */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 2px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 600; font-size: 15px; letter-spacing: 0.02em;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ink-3);
+    transition: background .25s;
+  }
+  .dot.live { background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 1.6s infinite; }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(184,92,56,.5); }
+    70%  { box-shadow: 0 0 0 10px rgba(184,92,56,0); }
+    100% { box-shadow: 0 0 0 0 rgba(184,92,56,0); }
+  }
+  .clock { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  /* ---- DJ 说话气泡 ---- */
+  .say {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 22px 18px;
+    min-height: 120px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative;
+  }
+  .say-label {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 8px;
+  }
+  .say-text {
+    font-size: 17px; line-height: 1.7; color: var(--ink);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .say-text.empty { color: var(--ink-3); font-style: italic; }
+
+  /* ---- 当前曲目 ---- */
+  .now {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex; gap: 16px; align-items: center;
+  }
+  .cover {
+    width: 56px; height: 56px; flex: 0 0 56px;
+    border-radius: 8px; background: var(--accent-soft);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 22px;
+  }
+  .now-meta { flex: 1; min-width: 0; }
+  .now-name {
+    font-size: 16px; font-weight: 600;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .now-artist {
+    font-size: 13px; color: var(--ink-2); margin-top: 3px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .now.empty .now-name { color: var(--ink-3); font-weight: 400; }
+  .now.empty .cover { background: var(--line); color: var(--ink-3); }
+
+  /* 进度条 */
+  .progress {
+    margin-top: 14px;
+    height: 3px; background: var(--line); border-radius: 2px;
+    position: relative; overflow: hidden;
+  }
+  .progress-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: var(--accent); width: 0%;
+    transition: width .25s linear;
+  }
+  .time {
+    margin-top: 6px;
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 控制按钮 */
+  .controls { margin-top: 14px; display: flex; gap: 10px; }
+  .btn {
+    flex: 1; height: 38px;
+    border: 1px solid var(--line); background: transparent;
+    border-radius: 8px; color: var(--ink);
+    font-size: 13px; cursor: pointer;
+    transition: all .15s;
+  }
+  .btn:hover { border-color: var(--ink-2); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; flex: 2; }
+  .btn.primary:hover { filter: brightness(0.95); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ---- 队列 ---- */
+  .queue { display: flex; flex-direction: column; gap: 2px; }
+  .queue-head {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-3); padding: 6px 4px;
+  }
+  .queue-item {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px; background: var(--card);
+    display: flex; gap: 12px; align-items: baseline;
+    font-size: 14px;
+  }
+  .queue-item.failed { opacity: .5; }
+  .queue-idx {
+    color: var(--ink-3); font-variant-numeric: tabular-nums;
+    font-size: 11px; min-width: 18px;
+  }
+  .queue-meta { flex: 1; min-width: 0; }
+  .queue-name { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .queue-artist { color: var(--ink-2); font-size: 12px; }
+  .queue-tag {
+    font-size: 10px; color: var(--ink-3);
+    border: 1px solid var(--line); padding: 2px 6px; border-radius: 4px;
+    flex: 0 0 auto;
+  }
+
+  /* ---- 输入框 ---- */
+  .composer {
+    margin-top: auto;
+    display: flex; gap: 8px;
+    padding-bottom: max(env(safe-area-inset-bottom), 4px);
+  }
+  .composer input {
+    flex: 1; height: 44px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 0 14px; color: var(--ink);
+    font-size: 14px; font-family: inherit;
+    outline: none; transition: border-color .15s;
+  }
+  .composer input:focus { border-color: var(--accent); }
+  .composer button {
+    height: 44px; padding: 0 18px;
+    background: var(--ink); color: var(--bg);
+    border: none; border-radius: 10px;
+    font-size: 14px; cursor: pointer;
+    transition: opacity .15s;
+  }
+  .composer button:disabled { opacity: .3; cursor: not-allowed; }
+
+  /* ---- 启动遮罩（autoplay 解锁）---- */
+  .gate {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 24px; padding: 32px;
+    z-index: 100;
+  }
+  .gate.hidden { display: none; }
+  .gate h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+  .gate p { color: var(--ink-2); font-size: 14px; max-width: 320px; text-align: center; }
+  .gate button {
+    margin-top: 12px; padding: 14px 40px;
+    background: var(--accent); color: #fff; border: none;
+    border-radius: 999px; font-size: 15px; font-weight: 500;
+    cursor: pointer; letter-spacing: 0.04em;
+    transition: filter .15s, transform .15s;
+  }
+  .gate button:hover { filter: brightness(0.95); }
+  .gate button:active { transform: scale(0.98); }
+
+  /* 状态消息 */
+  .status {
+    text-align: center; font-size: 12px; color: var(--ink-3);
+    padding: 4px 0; min-height: 18px;
+  }
+  .status.err { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <h1>Claudio</h1>
+  <p>你的私人电台。点开始之后，DJ 会先开口，再放第一首。</p>
+  <button id="gateBtn">开始今天的节目</button>
+</div>
+
+<div class="app" id="app" aria-hidden="true">
+  <header>
+    <div class="brand">
+      <span class="dot" id="liveDot"></span>
+      <span>Claudio</span>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </header>
+
+  <section class="say" aria-live="polite">
+    <div class="say-label">DJ</div>
+    <div class="say-text empty" id="sayText">_</div>
+  </section>
+
+  <section class="now empty" id="nowCard">
+    <div class="cover" id="cover">·</div>
+    <div class="now-meta">
+      <div class="now-name" id="nowName">还没开播</div>
+      <div class="now-artist" id="nowArtist">—</div>
+    </div>
+  </section>
+
+  <div>
+    <div class="progress"><div class="progress-fill" id="prog"></div></div>
+    <div class="time"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btnPrev" disabled>上一首</button>
+    <button class="btn primary" id="btnPlay">播放</button>
+    <button class="btn" id="btnNext" disabled>下一首</button>
+  </div>
+
+  <section class="queue" id="queueWrap" hidden>
+    <div class="queue-head">接下来</div>
+    <div id="queue"></div>
+  </section>
+
+  <div class="status" id="status"></div>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <input id="msg" placeholder="跟 DJ 说话…（例如：换点安静的）" />
+    <button type="submit" id="sendBtn">发送</button>
+  </form>
+</div>
+
+<audio id="audio" preload="auto"></audio>
+
+<script>
+// =====================================================================
+// Claudio PWA · 单文件前端
+//
+// 状态管理是一个简单 store：
+//   - tracks[]   待播队列（含当前曲）
+//   - cursor     当前播到第几首
+//   - say        DJ 当前在念的话
+//   - speaking   是否在播 TTS
+//
+// 流程：
+//   1. 用户点开始 → 解锁 autoplay
+//   2. POST /api/chat (trigger=session-start) → 拿到 {say, tracks}
+//   3. speechSynthesis.speak(say)，期间若已有 audio 则 ducking
+//   4. TTS onend → audio.play()
+//   5. audio.ended → cursor++，没了就再 POST /api/chat (trigger=continue)
+//   6. 用户输入 → POST /api/chat (message) → 立即用新 tracks 替换队列
+// =====================================================================
+
+const $ = (id) => document.getElementById(id);
+const audio = $('audio');
+
+const state = {
+  tracks: [],
+  cursor: -1,
+  ttsVoice: null,
+  speaking: false,
+  duckTimer: null,
+  inflight: false,
+};
+
+// ---------- 时钟 ----------
+function tickClock() {
+  const d = new Date();
+  $('clock').textContent =
+    String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+setInterval(tickClock, 30 * 1000);
+tickClock();
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- 启动门 ----------
+//
+// 关键：豆包出稿 5~8 秒，期间浏览器的 transient user activation（默认 5s）会过期。
+// 一旦过期，再调 speechSynthesis.speak 会被 Chrome 静默吞掉（不报错也不 onend），
+// 导致整条流程卡死。
+//
+// 防线：
+//   1. 在 click 的"同步阶段"立即 fire speech + audio.play（不 await）。
+//   2. 暖场词撑住 speech engine 一直在说，确保 fetch 期间 engine 不进入 idle。
+//   3. fetch 后 cancel + speak 真正的 say；speak 自带看门狗，超时强行 advance。
+$('gateBtn').addEventListener('click', () => {
+  console.log('[claudio] click -> start session');
+
+  // ━━ 同步阶段（绝对不要 await）━━
+
+  // 1. 解锁 speech（最关键，autoplay policy 严的就是它）
+  pickVoice();
+  const list = window.speechSynthesis.getVoices();
+  const zhVoices = list.filter((v) => /zh|cmn/i.test(v.lang));
+  console.log(`[claudio] voices total=${list.length} zh=${zhVoices.length}`,
+    zhVoices.map((v) => v.name + ' / ' + v.lang));
+
+  if (list.length === 0) {
+    setStatus('浏览器还没加载语音引擎，再点一次按钮（或刷新页面）', true);
+  }
+
+  const warmup = new SpeechSynthesisUtterance('Claudio 正在为你挑这一段，稍等几秒。');
+  warmup.lang = 'zh-CN';
+  warmup.rate = 1.02;
+  if (state.ttsVoice) warmup.voice = state.ttsVoice;
+  warmup.onstart = () => console.log('[claudio] warmup utterance started');
+  warmup.onend = () => console.log('[claudio] warmup utterance ended');
+  warmup.onerror = (e) => console.warn('[claudio] warmup error:', e.error);
+  window.speechSynthesis.speak(warmup);
+
+  // 2. 解锁 audio 元素（同步触发，不 await）
+  audio.muted = true;
+  audio.play().catch(() => {});
+  audio.pause();
+  audio.muted = false;
+
+  // 3. UI 状态
+  $('gate').classList.add('hidden');
+  $('app').setAttribute('aria-hidden', 'false');
+  setSayText('正在为你挑这一段……');
+
+  // ━━ 异步阶段（去问大脑）━━
+  bootSessionStart();
+});
+
+async function bootSessionStart() {
+  state.inflight = true;
+  setStatus('Claudio 思考中...');
+  console.log('[claudio] POST /api/chat trigger=session-start');
+
+  let data;
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ trigger: 'session-start' }),
+    });
+    data = await res.json();
+    console.log('[claudio] /api/chat resp:', data);
+    setStatus('');
+  } catch (err) {
+    console.error('[claudio] /api/chat failed:', err);
+    setStatus('请求失败：' + err.message, true);
+    window.speechSynthesis.cancel();
+    state.inflight = false;
+    return;
+  }
+  state.inflight = false;
+
+  if (!data.ok) {
+    console.warn('[claudio] brain not ok:', data.reason || data.error);
+    setStatus('大脑卡了：' + (data.reason || data.error || '未知'), true);
+  }
+
+  window.speechSynthesis.cancel();
+  await sleep(80);
+  onChatResponse(data);
+}
+
+// ---------- 选 TTS 声音 ----------
+function pickVoice() {
+  const list = window.speechSynthesis.getVoices();
+  if (!list.length) {
+    window.speechSynthesis.onvoiceschanged = pickVoice;
+    return;
+  }
+  // 优先：中文女声，且名字带 'Natural' / 'Xiaoxiao' / '云希' 的（Edge / Google）
+  const zh = list.filter((v) => /zh|cmn/i.test(v.lang));
+  state.ttsVoice =
+    zh.find((v) => /Natural|Xiaoxiao|云希|Yunxi|Online/i.test(v.name)) ||
+    zh.find((v) => /Female|Yaoyao|Tracy/i.test(v.name)) ||
+    zh[0] ||
+    list[0];
+}
+
+// ---------- 跟 server 说话 ----------
+async function chat(payload) {
+  if (state.inflight) return;
+  state.inflight = true;
+  setStatus('Claudio 思考中...');
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      setStatus('大脑卡了：' + (data.reason || data.error || '未知'), true);
+    } else {
+      setStatus('');
+    }
+    onChatResponse(data);
+  } catch (err) {
+    setStatus('请求失败：' + err.message, true);
+  } finally {
+    state.inflight = false;
+  }
+}
+
+function onChatResponse(data) {
+  setSayText(data.say || '（沉默）');
+
+  state.tracks = (data.tracks || []).filter((t) => t.ok && t.url);
+  state.cursor = -1;
+  renderQueue();
+
+  speak(data.say || '', { onEnd: () => advance() });
+}
+
+function setSayText(s) {
+  const el = $('sayText');
+  el.classList.toggle('empty', !s);
+  el.textContent = s || '_';
+}
+
+// ---------- TTS（带 ducking + 看门狗） ----------
+//
+// 选项：
+//   - onEnd(): 念完 / 出错 / 看门狗超时都会调一次（保证不卡死）
+//   - warmup: true 表示这是用户手势里的暖场词，没 onEnd 也没 ducking
+//
+// 看门狗：估算 text 应念多久（中文约 4 字/秒）+ 4 秒余量；
+// 超时仍未 onend 就强制 onEnd——避免 Chrome 偶尔吞 onend 让整条流卡死。
+function speak(text, { onEnd, warmup = false } = {}) {
+  if (!text) { onEnd && onEnd(); return; }
+  const synth = window.speechSynthesis;
+  synth.cancel();
+
+  const utter = new SpeechSynthesisUtterance(text);
+  if (state.ttsVoice) utter.voice = state.ttsVoice;
+  utter.rate = 1.02;
+  utter.pitch = 1.0;
+  utter.lang = 'zh-CN';
+
+  const wasPlaying = !warmup && !audio.paused && audio.src;
+  if (wasPlaying) duckTo(0.25, 200);
+
+  state.speaking = true;
+
+  // 看门狗：text 长度 / 4 秒 + 4 秒余量
+  const watchdogMs = Math.max(4000, Math.ceil(text.length / 4) * 1000 + 4000);
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(wd);
+    state.speaking = false;
+    if (wasPlaying) duckTo(1.0, 800);
+    onEnd && onEnd();
+  };
+  const wd = setTimeout(() => {
+    if (!done) {
+      console.warn('[speak] watchdog 触发，强制推进');
+      synth.cancel();
+      finish();
+    }
+  }, watchdogMs);
+
+  utter.onend = finish;
+  utter.onerror = (e) => {
+    console.warn('[speak] error:', e.error);
+    finish();
+  };
+  synth.speak(utter);
+}
+
+function duckTo(target, ms) {
+  if (state.duckTimer) clearInterval(state.duckTimer);
+  const start = audio.volume;
+  const diff = target - start;
+  const steps = Math.max(8, Math.floor(ms / 25));
+  let i = 0;
+  state.duckTimer = setInterval(() => {
+    i++;
+    audio.volume = Math.max(0, Math.min(1, start + diff * (i / steps)));
+    if (i >= steps) { clearInterval(state.duckTimer); state.duckTimer = null; }
+  }, ms / steps);
+}
+
+// ---------- 播放控制 ----------
+function advance() {
+  state.cursor++;
+  if (state.cursor >= state.tracks.length) {
+    // 队列见底，找大脑要新的
+    chat({ trigger: 'continue' });
+    return;
+  }
+  playCurrent();
+}
+
+function playCurrent() {
+  const t = state.tracks[state.cursor];
+  if (!t) return;
+  $('cover').textContent = (t.name || '·').trim().charAt(0);
+  $('nowName').textContent = t.name || '?';
+  $('nowArtist').textContent = (t.artists || []).join(' / ') || '—';
+  $('nowCard').classList.remove('empty');
+  $('liveDot').classList.add('live');
+  $('btnNext').disabled = state.cursor >= state.tracks.length - 1;
+  audio.src = t.url;
+  audio.volume = 1.0;
+  audio.play().catch((e) => setStatus('播放失败：' + e.message, true));
+  renderQueue();
+}
+
+audio.addEventListener('ended', advance);
+audio.addEventListener('timeupdate', () => {
+  if (!audio.duration) return;
+  $('prog').style.width = (audio.currentTime / audio.duration * 100) + '%';
+  $('tCur').textContent = fmtTime(audio.currentTime);
+  $('tDur').textContent = fmtTime(audio.duration);
+});
+audio.addEventListener('play', () => $('btnPlay').textContent = '暂停');
+audio.addEventListener('pause', () => $('btnPlay').textContent = '播放');
+
+$('btnPlay').addEventListener('click', () => {
+  if (audio.src) audio.paused ? audio.play() : audio.pause();
+});
+$('btnNext').addEventListener('click', () => advance());
+
+// ---------- 队列渲染 ----------
+function renderQueue() {
+  const wrap = $('queueWrap');
+  const list = $('queue');
+  list.innerHTML = '';
+  const upcoming = state.tracks.slice(state.cursor + 1, state.cursor + 6);
+  if (!upcoming.length) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  upcoming.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'queue-item' + (t.ok ? '' : ' failed');
+    div.innerHTML =
+      '<div class="queue-idx">' + (i + 1).toString().padStart(2, '0') + '</div>' +
+      '<div class="queue-meta">' +
+        '<div class="queue-name"></div>' +
+        '<div class="queue-artist"></div>' +
+      '</div>';
+    div.querySelector('.queue-name').textContent = t.name || t.query;
+    div.querySelector('.queue-artist').textContent = (t.artists || []).join(' / ') || '';
+    list.appendChild(div);
+  });
+}
+
+// ---------- 用户输入 ----------
+$('composer').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = $('msg').value.trim();
+  if (!v) return;
+  $('msg').value = '';
+  chat({ message: v });
+});
+
+// ---------- helpers ----------
+function setStatus(s, isErr) {
+  const el = $('status');
+  el.textContent = s;
+  el.classList.toggle('err', !!isErr);
+}
+function fmtTime(s) {
+  if (!isFinite(s)) return '0:00';
+  const m = Math.floor(s / 60);
+  const ss = Math.floor(s % 60);
+  return m + ':' + String(ss).padStart(2, '0');
+}
+</script>
+</body>
+</html>

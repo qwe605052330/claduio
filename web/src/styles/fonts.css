@@ -1,0 +1,17 @@
+/* Claudio · Webfonts
+ *
+ * 主字体：Maple Mono CN
+ *   - 圆角等宽 + ligature + Nerd Font 图标
+ *   - 中英文宽度严格 2:1，节目单/状态栏/时间码等宽对齐不会塌
+ *   - 基于 JetBrains Mono fork，英文部分跟历史一致；中文为 Maple Mono CN 自家 glyph
+ *   - 通过 jsDelivr 走 cn-font-split 分包：首屏只拉常用字 chunk，CJK 不会一次性拖
+ *
+ * 像素字体：VT323
+ *   - 复古终端风格像素字体
+ *   - 兼顾像素质感与可读性
+ *   - 适合标题、时钟、按钮等场景
+ *
+ * 想换字体只改这一个文件即可。
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap");

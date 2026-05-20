@@ -1,0 +1,23 @@
+.root {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.glow {
+  filter: drop-shadow(0 0 1px var(--tq-glow))
+          drop-shadow(0 0 4px var(--tq-glow));
+}
+
+.staggerPixel {
+  opacity: 0;
+  animation: pixel-in 0.15s ease-out forwards;
+}
+
+@keyframes pixel-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

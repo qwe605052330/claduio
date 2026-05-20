@@ -1,0 +1,55 @@
+# Claudio · 隐私与构建产物 ----
+
+# 网易云抓取产物：含 cookie 与个人歌单数据，绝不入库
+user/raw/
+
+# 用户语料中可能的本地草稿
+user/.drafts/
+
+# 真实用户语料（含姓名 / 城市 / 生活节律 / 真实歌单名等私人信息）
+# 仓库只保留 *.example 模板；本地复制为去掉 .example 的同名文件后自由改写
+user/taste.md
+user/preferences.md
+
+# 环境变量（含 ARK_API_KEY / FISH_API_KEY / FEISHU_TOKEN 等）
+.env
+.env.local
+.env.*.local
+
+# TTS 缓存（每次本地生成即可）
+cache/tts/
+
+# 持久化数据库与登录态
+data/state.sqlite
+data/*.sqlite-journal
+data/ncm-cookie.json
+data/geo.json
+data/feishu-token.json
+data/schedule-*.json
+data/chat-*.json
+
+# Vite / 前端构建产物
+pwa/dist/
+*.tsbuildinfo
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# claude
+CLAUDE.md
+.claude/
+# deepseek
+.deepseek/
+openspec/
+ppt/
